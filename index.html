@@ -2,38 +2,38 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Câu Mực & Câu Cá Biển Đảo 2.5D</title>
   <style>
-    *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-    html,body{margin:0;padding:0;width:100%;height:100%;background:#030b17;color:#f1f5f9;font-family:Arial,sans-serif;overflow:hidden}
-    #app{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden}
-    canvas{display:block;width:100%;height:100%}
-    .panel{background:rgba(8,26,50,.9);border:1.5px solid #38bdf8;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.6)}
-    .top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;z-index:10;pointer-events:none}
-    .tag{padding:6px 10px;font-size:13px;font-weight:bold;color:#facc15}
-    .env{position:absolute;top:48px;left:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:space-between;background:rgba(5,18,36,.82);border:1px solid rgba(56,189,248,.35);padding:5px 10px;border-radius:8px;font-size:12px;color:#bae6fd;z-index:10;pointer-events:none}
-    .qmenu{position:absolute;top:84px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:12}
-    .qbtn{background:rgba(12,36,68,.92);border:1.5px solid #38bdf8;color:#e0f2fe;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
-    .bot{position:absolute;bottom:14px;left:10px;right:10px;max-width:660px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:12}
-    .cbtn{background:#0c2d57;border:2px solid #38bdf8;color:#fff;padding:11px 12px;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer}
-    .main{background:linear-gradient(180deg,#0284c7,#0369a1);border-color:#facc15;padding:13px 20px;font-size:15px;flex:1;max-width:240px}
-    .bite{background:#dc2626;border-color:#fef08a;animation:pls .3s infinite alternate}
-    @keyframes pls{from{transform:scale(1)}to{transform:scale(1.07)}}
-    .on{background:#d97706;border-color:#fef08a}
-    #tBox{position:absolute;top:86px;left:50%;transform:translateX(-50%);width:260px;padding:8px 12px;text-align:center;z-index:11;pointer-events:none}
-    .tbar{position:relative;width:100%;height:14px;background:#0f172a;border-radius:6px;overflow:hidden;border:1.5px solid #38bdf8;margin:4px 0}
-    #tFill{width:30%;height:100%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444)}
-    .tdng{position:absolute;top:0;right:0;width:25%;height:100%;border-left:2px dashed #fff;background:rgba(239,68,68,.35)}
-    .modal{position:absolute;inset:0;background:rgba(3,10,22,.92);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px;text-align:center;z-index:50;overflow-y:auto}
-    .hide{display:none!important}
-    .cardBox{background:#0b2547;border:2px solid #38bdf8;border-radius:14px;padding:18px;max-width:430px;width:100%}
-    .btn{background:#0284c7;color:#fff;border:2px solid #7dd3fc;padding:12px 24px;font-size:15px;font-weight:bold;border-radius:10px;cursor:pointer;margin-top:10px}
-    .sbtn{padding:6px 10px;font-size:12px;margin-top:6px}
-    .btn:disabled{background:#334155;border-color:#475569;color:#94a3b8}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:10px 0}
-    .card{background:#071830;border:1px solid #0284c7;border-radius:8px;padding:9px;font-size:12px}
-    .ditem{display:flex;justify-content:space-between;background:#071830;border:1px solid #0284c7;border-radius:8px;padding:8px 12px;width:100%;margin:4px 0;font-size:13px}
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #030b17; color: #f1f5f9; font-family: Arial, sans-serif; overflow: hidden; }
+    #app { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .panel { background: rgba(8, 26, 50, 0.9); border: 1.5px solid #38bdf8; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6); }
+    .top { position: absolute; top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 5px; z-index: 10; pointer-events: none; }
+    .tag { padding: 6px 10px; font-size: clamp(11px, 2.8vw, 14px); font-weight: bold; color: #facc15; }
+    .env { position: absolute; top: calc(max(8px, env(safe-area-inset-top)) + 38px); left: 8px; right: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; background: rgba(5, 18, 36, 0.82); border: 1px solid rgba(56, 189, 248, 0.35); padding: 5px 10px; border-radius: 8px; font-size: clamp(10px, 2.5vw, 13px); color: #bae6fd; z-index: 10; pointer-events: none; }
+    .qmenu { position: absolute; top: calc(max(8px, env(safe-area-inset-top)) + 74px); right: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 12; }
+    .qbtn { background: rgba(12, 36, 68, 0.92); border: 1.5px solid #38bdf8; color: #e0f2fe; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .bot { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); left: 10px; right: 10px; max-width: 660px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 12; }
+    .cbtn { background: #0c2d57; border: 2px solid #38bdf8; color: #fff; padding: 11px 12px; border-radius: 10px; font-weight: bold; font-size: clamp(12px, 3vw, 14px); cursor: pointer; }
+    .main { background: linear-gradient(180deg, #0284c7, #0369a1); border-color: #facc15; padding: 13px 20px; font-size: clamp(14px, 3.5vw, 16px); flex: 1; max-width: 240px; }
+    .bite { background: #dc2626; border-color: #fef08a; animation: pls 0.3s infinite alternate; }
+    @keyframes pls { from { transform: scale(1); } to { transform: scale(1.07); } }
+    .on { background: #d97706; border-color: #fef08a; }
+    #tBox { position: absolute; top: calc(max(8px, env(safe-area-inset-top)) + 76px); left: 50%; transform: translateX(-50%); width: min(270px, 72vw); padding: 8px 12px; text-align: center; z-index: 11; pointer-events: none; }
+    .tbar { position: relative; width: 100%; height: 14px; background: #0f172a; border-radius: 6px; overflow: hidden; border: 1.5px solid #38bdf8; margin: 4px 0; }
+    #tFill { width: 30%; height: 100%; background: linear-gradient(90deg, #22c55e, #eab308, #ef4444); }
+    .tdng { position: absolute; top: 0; right: 0; width: 25%; height: 100%; border-left: 2px dashed #fff; background: rgba(239, 68, 68, 0.35); }
+    .modal { position: absolute; inset: 0; background: rgba(3, 10, 22, 0.92); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 18px; text-align: center; z-index: 50; overflow-y: auto; }
+    .hide { display: none !important; }
+    .cardBox { background: #0b2547; border: 2px solid #38bdf8; border-radius: 14px; padding: 18px; max-width: 430px; width: 100%; }
+    .btn { background: #0284c7; color: #fff; border: 2px solid #7dd3fc; padding: 12px 24px; font-size: 15px; font-weight: bold; border-radius: 10px; cursor: pointer; margin-top: 10px; }
+    .sbtn { padding: 6px 10px; font-size: 12px; margin-top: 6px; }
+    .btn:disabled { background: #334155; border-color: #475569; color: #94a3b8; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin: 10px 0; }
+    .card { background: #071830; border: 1px solid #0284c7; border-radius: 8px; padding: 9px; font-size: 12px; }
+    .ditem { display: flex; justify-content: space-between; background: #071830; border: 1px solid #0284c7; border-radius: 8px; padding: 8px 12px; width: 100%; margin: 4px 0; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -45,7 +45,10 @@
     <div class="tag panel">⏱ <span id="tm">75</span>s</div>
   </div>
   <div class="env">
-    <span id="eD">☀️ Ban ngày</span><span id="eM">🌑 Trăng non</span><span id="eT">🌊 Nước đứng</span><span id="eW">⛅ Biển êm</span>
+    <span id="eD">☀️ Ban ngày</span>
+    <span id="eM">🌑 Trăng non</span>
+    <span id="eT">🌊 Nước đứng</span>
+    <span id="eW">⛅ Biển êm</span>
   </div>
   <div class="qmenu">
     <button type="button" class="qbtn" id="bCam">🎥 Góc 2.5D</button>
@@ -65,7 +68,12 @@
   <div id="mStart" class="modal">
     <div class="cardBox">
       <h2 style="color:#38bdf8;margin:0 0 8px">🚤 CÂU MỰC & CÂU CÁ BIỂN ĐẢO</h2>
-      <p style="font-size:13px;line-height:1.5;color:#cbd5e1">1. Bấm <b>QUĂNG CẦN</b> (hoặc chạm biển / Space) để ném phao.<br>2. Phao chìm lút bấm ngay <b>GIẬT CẦN</b>.<br>3. <b>Nhấn giữ</b> quay máy kéo, <b>nhả tay</b> khi báo đỏ.<br>4. Ban đêm bật <b>ĐÈN TÀU</b> để dụ Mực Chúa & Cá Lớn!</p>
+      <p style="font-size:13px;line-height:1.5;color:#cbd5e1">
+        1. Bấm <b>QUĂNG CẦN</b> (hoặc chạm biển / Space) để ném phao.<br>
+        2. Phao chìm lút bấm ngay <b>GIẬT CẦN</b>.<br>
+        3. <b>Nhấn giữ</b> quay máy kéo, <b>nhả tay</b> khi báo đỏ.<br>
+        4. Ban đêm bật <b>ĐÈN TÀU</b> để dụ Mực Chúa & Cá Lớn!
+      </p>
       <div id="refInfo" style="font-size:12px;color:#facc15;margin-top:6px">Mã cần thủ: <b id="myRef">CN888</b></div>
       <button type="button" class="btn" id="bStart">NHỔ NEO RA KHƠI</button>
     </div>
@@ -99,146 +107,84 @@
   </div>
 </div>
 <script>
-var app=document.getElementById("app"),cv=document.getElementById("cv"),ctx=cv.getContext("2d"),W=500,H=800;
-function rsz(){var d=Math.min(window.devicePixelRatio||1,2);W=app.clientWidth||window.innerWidth;H=app.clientHeight||window.innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
-window.addEventListener("resize",rsz);rsz();
+var app = document.getElementById("app");
+var cv = document.getElementById("cv");
+var ctx = cv.getContext("2d");
+var W = 500;
+var H = 800;
 
-var save={mn:0,lv:1,u0:1,u1:1,u2:1,u3:1,c0:0,c1:0,c2:0,c3:0,c4:0,c5:0,ref:"CN"+Math.floor(1000+Math.random()*9000)};
-try{var r=localStorage.getItem("cmProSave");if(r){var p=JSON.parse(r);if(p&&typeof p.mn==="number")save=p;}}catch(e){}
-function persist(){try{localStorage.setItem("cmProSave",JSON.stringify(save));}catch(e){}}
-document.getElementById("myRef").textContent=save.ref;
-var inv=new URLSearchParams(window.location.search).get("moi");
-if(inv){try{if(!localStorage.getItem("ref_"+inv)){save.mn+=400;localStorage.setItem("ref_"+inv,"1");persist();document.getElementById("refInfo").innerHTML="Quà mời từ <b>"+inv+"</b>: <b style='color:#4ade80'>+400$</b>";}}catch(e){}}
-
-var ac=null;
-function beep(f,d,t){try{var A=window.AudioContext||window.webkitAudioContext;if(!ac&&A)ac=new A();if(!ac)return;if(ac.state==="suspended")ac.resume();var o=ac.createOscillator(),g=ac.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
-
-var st="START",ph="IDLE",tm=75,tmr=null,cam="2.5D",lamp=false,dayT=.25,night=false,moon=0,tide=0,tideT="🌊 Nước đứng",wea="CLEAR",wT=0,wav=0;
-var flt={x:.54,y:.53,dip:0,wT:0,bT:0},fgt={ten:40,dist:28,fish:null,pull:false,sT:0},txts=[],bend=0,spin=0,stars=[],rains=[];
-for(var s=0;s<55;s++)stars.push({x:Math.random(),y:Math.random()*.33,r:Math.random()*1.4+.5});
-for(var i=0;i<75;i++)rains.push({x:Math.random(),y:Math.random(),l:11+Math.random()*9,sp:9+Math.random()*6});
-
-var IT0={id:"c0",k:"s",n:"Mực Ống Khơi",v:220,s:.92,c:"#f43f5e",sub:"#fecdd3",z:26};
-var IT1={id:"c1",k:"f",n:"Cá Hồng Biển",v:260,s:1.0,c:"#fb7185",sub:"#fda4af",z:25};
-var IT2={id:"c2",k:"s",n:"Mực Lá Đại Dương",v:340,s:1.15,c:"#38bdf8",sub:"#e0f2fe",z:31};
-var IT3={id:"c3",k:"f",n:"Cá Thu Ngừ Khơi",v:420,s:1.28,c:"#0284c7",sub:"#cbd5e1",z:34};
-var IT4={id:"c4",k:"s",n:"Mực Nang Vân Hổ",v:520,s:1.42,c:"#a855f7",sub:"#f3e8ff",z:36};
-var IT5={id:"c5",k:"s",n:"Mực Chúa Khổng Lồ",v:980,s:1.72,c:"#dc2626",sub:"#fef08a",z:48};
-var LIST=[IT0,IT1,IT2,IT3,IT4,IT5];
-
-function say(t,c){txts.push({t:t,x:W*.5,y:H*.36,c:c||"#facc15",a:1});}
-function getTg(){return Math.round(1000*Math.pow(1.6,save.lv-1));}
-function getCost(i){var l=i===0?save.u0:(i===1?save.u1:(i===2?save.u2:save.u3));return Math.round((i<2?250:300)*Math.pow(1.55,l-1));}
-function updHud(){document.getElementById("lv").textContent=save.lv;document.getElementById("tg").textContent=getTg();document.getElementById("mn").textContent=save.mn;document.getElementById("tm").textContent=tm;}
-function setLamp(v){lamp=v;var b=document.getElementById("bL");b.textContent=lamp?"💡 ĐÈN: BẬT":"💡 ĐÈN: TẮT";b.className=lamp?"cbtn on":"cbtn";beep(lamp?560:320,.1);}
-function randEnv(){
-  moon=Math.floor(Math.random()*3);var r=Math.floor(Math.random()*4);
-  tide=r===1?.0018:(r===2?-.0018:(r===3?.003:0));tideT=r===1?"➡️ Nước lớn":(r===2?"⬅️ Nước ròng":(r===3?"💨 Chảy xiết":"🌊 Nước đứng"));
-  var w=Math.floor(Math.random()*4);wea=w===2?"WINDY":(w===3?"RAIN":"CLEAR");wT=18;updEnv();
+function rsz() {
+  var d = Math.min(window.devicePixelRatio || 1, 2);
+  W = app.clientWidth || window.innerWidth;
+  H = app.clientHeight || window.innerHeight;
+  cv.width = W * d;
+  cv.height = H * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
 }
-function updEnv(){
-  night=dayT>=.5;document.getElementById("eD").textContent=night?"🌙 Ban đêm":"☀️ Ban ngày";
-  document.getElementById("eM").textContent=night?(moon===1?"🌓 Trăng khuyết":(moon===2?"🌕 Trăng rằm":"🌑 Trăng non")):"🌤️ Nắng";
-  document.getElementById("eT").textContent=tideT;document.getElementById("eW").textContent=wea==="WINDY"?"🌬️ Gió giật":(wea==="RAIN"?"🌧️ Mưa rào":"⛅ Biển êm");
-}
-function setAct(t,c){var b=document.getElementById("bAct");b.textContent=t;b.className="cbtn main "+(c||"");}
-function pick(){
-  var r=Math.random()+(save.u2-1)*.05+(wea==="RAIN"?.06:0);
-  if(r>.94)return IT5;if(r>.80)return IT4;if(r>.64)return IT3;if(r>.45)return IT2;if(r>.24)return IT1;return IT0;
-}
-function cast(){
-  if(st!=="PLAY")return;
-  if(ph==="IDLE"){
-    ph="WAIT";flt.x=.54+(Math.random()-.5)*.22;flt.y=.52+(Math.random()-.5)*.08;flt.dip=0;
-    var lb=(night&&lamp)?(moon===2?.9:.6):(night?1.9:1);
-    flt.wT=Math.max(1.3,(2.3+Math.random()*2.3)*lb/(1+(save.u2-1)*.12));
-    setAct("THU CẦN","");beep(420,.12);say("Đã quăng phao & mồi tôm giả...","#7dd3fc");
-  }else if(ph==="WAIT"){ph="IDLE";setAct("QUĂNG CẦN","");say("Thu cần quá sớm!","#94a3b8");}
-  else if(ph==="BITE"){
-    ph="FIGHT";fgt.fish=pick();fgt.ten=40;fgt.dist=22+Math.floor(Math.random()*12)+save.lv*2;fgt.pull=true;fgt.sT=1.5;
-    document.getElementById("tBox").classList.remove("hide");setAct("GIỮ QUAY MÁY KÉO!","on");beep(680,.2);say("DÍNH "+fgt.fish.n.toUpperCase()+"!","#facc15");
+window.addEventListener("resize", rsz);
+rsz();
+
+var save = {
+  mn: 0, lv: 1, u0: 1, u1: 1, u2: 1, u3: 1,
+  c0: 0, c1: 0, c2: 0, c3: 0, c4: 0, c5: 0,
+  ref: "CN" + Math.floor(1000 + Math.random() * 9000)
+};
+try {
+  var r = localStorage.getItem("cmProSave");
+  if (r) {
+    var p = JSON.parse(r);
+    if (p && typeof p.mn === "number") save = p;
   }
-}
-function endFgt(w){
-  document.getElementById("tBox").classList.add("hide");ph="IDLE";fgt.pull=false;setAct("QUĂNG CẦN","");
-  if(w){save.mn+=fgt.fish.v;save[fgt.fish.id]=(save[fgt.fish.id]||0)+1;persist();updHud();beep(880,.25);say("+"+fgt.fish.v+"$ ("+fgt.fish.n+")","#4ade80");}
-  else{beep(150,.35,"sawtooth");say("ĐỨT CƯỚC / SẨY MẤT RỒI!","#ef4444");}
-}
-function startSes(){
-  st="PLAY";ph="IDLE";tm=75;dayT=save.lv%2===1?.35:.55;setLamp(dayT>=.5);randEnv();updHud();setAct("QUĂNG CẦN","");
-  document.getElementById("tBox").classList.add("hide");
-  if(tmr)clearInterval(tmr);
-  tmr=setInterval(function(){
-    if(st!=="PLAY")return;
-    tm--;var pn=dayT>=.5;dayT=(dayT+1/75)%1;var cn=dayT>=.5;
-    if(!pn&&cn)say("🌙 TRỜI TỐI! BẬT ĐÈN TÀU ĐỂ DỤ MỰC & CÁ!","#facc15");
-    if(pn&&!cn)say("☀️ BÌNH MINH! TẮT ĐÈN TIẾT KIỆM DẦU","#38bdf8");
-    updEnv();
-    if(lamp){var fc=Math.max(2,4-Math.floor((save.u3-1)/2));if(!cn){save.mn=Math.max(0,save.mn-fc);say("⛽ Tốn dầu bật đèn ngày (-"+fc+"$)", "#fb923c");}else if(tm%2===0)save.mn=Math.max(0,save.mn-1);}
-    if(--wT<=0){randEnv();say("🌊 Con nước & thời tiết thay đổi!","#7dd3fc");}
-    updHud();
-    if(tm<=0){clearInterval(tmr);if(save.mn>=getTg()){save.lv++;persist();say("🎉 VƯỢT CHỈ TIÊU! CHUYẾN "+save.lv,"#4ade80");startSes();}else{st="OVER";document.getElementById("fMn").textContent=save.mn+"$";document.getElementById("mOver").classList.remove("hide");}}
-  },1000);
-}
-function updShop(){
-  document.getElementById("sMn").textContent=save.mn+"$";var ls=[save.u0,save.u1,save.u2,save.u3];
-  for(var i=0;i<4;i++){document.getElementById("d"+i).textContent="Cấp "+ls[i];var b=document.getElementById("u"+i),c=getCost(i);b.textContent=c+"$";b.disabled=save.mn<c;}
-}
-function updDex(){
-  var box=document.getElementById("dexList");box.innerHTML="";
-  for(var i=0;i<LIST.length;i++){var it=LIST[i],d=document.createElement("div");d.className="ditem";d.innerHTML="<span style='color:"+it.c+";font-weight:bold'>"+it.n+" ("+it.v+"$)</span><span>Đã câu: <b>"+(save[it.id]||0)+"</b></span>";box.appendChild(d);}
+} catch (e) {}
+
+function persist() {
+  try { localStorage.setItem("cmProSave", JSON.stringify(save)); } catch (e) {}
 }
 
-document.getElementById("bStart").onclick=function(){document.getElementById("mStart").classList.add("hide");startSes();};
-document.getElementById("bRetry").onclick=function(){document.getElementById("mOver").classList.add("hide");startSes();};
-document.getElementById("bL").onclick=function(){if(st==="PLAY")setLamp(!lamp);};
-document.getElementById("bCam").onclick=function(){cam=cam==="2.5D"?"2D":"2.5D";document.getElementById("bCam").textContent="🎥 Góc "+cam;};
-document.getElementById("bShop").onclick=function(){if(st==="PLAY"){st="SHOP";document.getElementById("mShop").classList.remove("hide");updShop();}};
-document.getElementById("bCloseShop").onclick=function(){document.getElementById("mShop").classList.add("hide");st="PLAY";};
-document.getElementById("bDex").onclick=function(){if(st==="PLAY"){st="DEX";document.getElementById("mDex").classList.remove("hide");updDex();}};
-document.getElementById("bCloseDex").onclick=function(){document.getElementById("mDex").classList.add("hide");st="PLAY";};
-document.getElementById("bShare").onclick=function(){var u=window.location.origin+window.location.pathname+"?moi="+save.ref;if(navigator.clipboard)navigator.clipboard.writeText(u);say("Đã chép link mời: ?moi="+save.ref,"#4ade80");};
-document.getElementById("u0").onclick=function(){var c=getCost(0);if(save.mn>=c){save.mn-=c;save.u0++;persist();beep(720,.15);updHud();updShop();}};
-document.getElementById("u1").onclick=function(){var c=getCost(1);if(save.mn>=c){save.mn-=c;save.u1++;persist();beep(720,.15);updHud();updShop();}};
-document.getElementById("u2").onclick=function(){var c=getCost(2);if(save.mn>=c){save.mn-=c;save.u2++;persist();beep(720,.15);updHud();updShop();}};
-document.getElementById("u3").onclick=function(){var c=getCost(3);if(save.mn>=c){save.mn-=c;save.u3++;persist();beep(720,.15);updHud();updShop();}};
-
-var bA=document.getElementById("bAct");
-bA.onpointerdown=function(e){e.preventDefault();if(ph==="FIGHT")fgt.pull=true;else cast();};
-bA.onpointerup=function(){fgt.pull=false;};bA.onpointerleave=function(){fgt.pull=false;};
-cv.onpointerdown=function(e){e.preventDefault();if(ph==="FIGHT")fgt.pull=true;else cast();};
-cv.onpointerup=function(){fgt.pull=false;};
-window.onkeydown=function(e){if(e.code==="Space"){e.preventDefault();if(ph==="FIGHT")fgt.pull=true;else cast();}};
-window.onkeyup=function(e){if(e.code==="Space")fgt.pull=false;};
-
-function drawIsl(x,y,sc){
-  ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);
-  var mg=ctx.createLinearGradient(0,-85,0,0);mg.addColorStop(0,night?"#064e3b":"#16a34a");mg.addColorStop(1,night?"#022c22":"#15803d");
-  ctx.fillStyle=mg;ctx.beginPath();ctx.moveTo(-105,0);ctx.quadraticCurveTo(-40,-82,10,-58);ctx.quadraticCurveTo(55,-75,105,0);ctx.fill();
-  ctx.fillStyle=night?"#78350f":"#fde047";ctx.beginPath();ctx.ellipse(0,0,98,5,0,0,7);ctx.fill();
-  ctx.strokeStyle="#78350f";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-45,-28);ctx.quadraticCurveTo(-38,-50,-44,-68);ctx.stroke();
-  ctx.strokeStyle=night?"#065f46":"#22c55e";ctx.lineWidth=2.5;
-  [-2.4,-1.6,-.7,.3,1].forEach(function(a){ctx.beginPath();ctx.moveTo(-44,-68);ctx.quadraticCurveTo(-44+Math.cos(a)*14,-72+Math.sin(a)*10,-44+Math.cos(a)*22,-62+Math.sin(a)*12);ctx.stroke();});
-  ctx.fillStyle="#f8fafc";ctx.fillRect(18,-95,14,52);ctx.fillStyle="#ef4444";ctx.fillRect(18,-83,14,11);ctx.fillRect(18,-60,14,11);
-  ctx.fillStyle=night?"#fef08a":"#fde047";ctx.beginPath();ctx.arc(25,-104,6,0,7);ctx.fill();
-  if(night){ctx.save();ctx.translate(25,-104);ctx.rotate(Math.sin(wav*.35)*.7);var lg=ctx.createLinearGradient(0,0,-290,0);lg.addColorStop(0,"rgba(254,240,138,.48)");lg.addColorStop(1,"rgba(254,240,138,0)");ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-290,-36);ctx.lineTo(-290,36);ctx.fill();ctx.restore();}
-  ctx.restore();
+document.getElementById("myRef").textContent = save.ref;
+var inv = new URLSearchParams(window.location.search).get("moi");
+if (inv) {
+  try {
+    if (!localStorage.getItem("ref_" + inv)) {
+      save.mn += 400;
+      localStorage.setItem("ref_" + inv, "1");
+      persist();
+      document.getElementById("refInfo").innerHTML = "Quà mời từ <b>" + inv + "</b>: <b style='color:#4ade80'>+400$</b>";
+    }
+  } catch (e) {}
 }
-function drawBoat(x,y,sc,d){
-  ctx.save();ctx.translate(x,y);ctx.scale(sc*d,sc);
-  ctx.fillStyle="rgba(0,0,0,.3)";ctx.beginPath();ctx.ellipse(0,12,58,9,0,0,7);ctx.fill();
-  ctx.fillStyle=night?"#1e293b":"#f8fafc";ctx.beginPath();ctx.moveTo(-56,-6);ctx.lineTo(58,-6);ctx.lineTo(42,12);ctx.lineTo(-42,12);ctx.fill();
-  ctx.fillStyle="#0284c7";ctx.fillRect(-52,-2,106,5);ctx.fillStyle=night?"#334155":"#e2e8f0";ctx.fillRect(-20,-24,28,18);ctx.fillStyle="#0ea5e9";ctx.fillRect(-14,-20,16,9);
-  ctx.strokeStyle="#94a3b8";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-42,-6);ctx.lineTo(-42,-26);ctx.lineTo(42,-26);ctx.lineTo(42,-6);ctx.stroke();
-  if(night){[-32,-10,12,34].forEach(function(lx){ctx.fillStyle="#fef08a";ctx.beginPath();ctx.arc(lx,-26,3.5,0,7);ctx.fill();});var g=ctx.createRadialGradient(0,5,4,0,35,60);g.addColorStop(0,"rgba(254,240,138,.32)");g.addColorStop(1,"rgba(254,240,138,0)");ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-45,0);ctx.lineTo(45,0);ctx.lineTo(65,65);ctx.lineTo(-65,65);ctx.fill();}
-  ctx.restore();
+
+var ac = null;
+function beep(f, d, t) {
+  try {
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (!ac && A) ac = new A();
+    if (!ac) return;
+    if (ac.state === "suspended") ac.resume();
+    var o = ac.createOscillator();
+    var g = ac.createGain();
+    o.type = t || "sine";
+    o.frequency.value = f;
+    g.gain.value = 0.08;
+    o.connect(g);
+    g.connect(ac.destination);
+    o.start();
+    o.stop(ac.currentTime + d);
+  } catch (e) {}
 }
-function drawItem(x,y,it,wv){
-  var r=it.z;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(wv*6)*.28);
-  if(it.k==="s"){
-    ctx.fillStyle=it.c;ctx.beginPath();ctx.moveTo(r*.5,0);ctx.lineTo(r*1.25,-r*.55);ctx.lineTo(r*1.15,0);ctx.lineTo(r*1.25,r*.55);ctx.closePath();ctx.fill();
-    var sg=ctx.createLinearGradient(0,-r*.45,0,r*.45);sg.addColorStop(0,it.c);sg.addColorStop(.5,it.sub);sg.addColorStop(1,it.c);
-    ctx.fillStyle=sg;ctx.beginPath();ctx.ellipse(r*.2,0,r*.85,r*.42,0,0,7);ctx.fill();
-    ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(-r*.65,0,r*.34,0,7);ctx.fill();
-    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(-r*.7,-r*.16,3.5,0,7);ctx.arc(-r*.7,r*.16,3.5,0,7);ctx.fill();
-    ctx.fillStyle="#000";ctx.beginPath();ctx.arc(-r*.7,-r*.16,1.8,0,7);ctx.arc(-r*.7,r*.16,1.8,0,7);ctx.fill();
+
+var st = "START";
+var ph = "IDLE";
+var tm = 75;
+var tmr = null;
+var cam = "2.5D";
+var lamp = false;
+var dayT = 0.25;
+var night = false;
+var moon = 0;
+var tide = 0;
+var tideT = "🌊 Nước đứng";
+var wea = "CLEAR";
+var wT = 0;
+var wav = 0;
+
